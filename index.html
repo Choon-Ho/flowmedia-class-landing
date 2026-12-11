@@ -3,553 +3,352 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>플로우클래스 | FlowMedia</title>
-<meta name="description" content="카메라를 뭘 쥐여줘도 프로처럼 찍는 사람들, 차이는 장비가 아니라 기준입니다. 8년차 영상 감독 최춘호의 기획·촬영·편집·색보정 오프라인 수업.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="FlowMedia">
-<meta property="og:title" content="플로우클래스 | FlowMedia">
-<meta property="og:description" content="차이는 장비가 아니라 기준입니다. 기획부터 색보정까지, 8년차 영상 감독의 오프라인 수업.">
+<title>플로우클래스 올인원 | 기획부터 색까지 내 손으로 끝낸 영상 한 편</title>
+<meta name="description" content="찍어도 내 느낌이 안 나던 영상, 16주 뒤엔 내 손으로 끝낸 한 편. 8년차 영상 감독이 기획·촬영·편집·색보정을 처음부터 끝까지 가르치는 오프라인 수업.">
+<meta property="og:title" content="플로우클래스 올인원">
+<meta property="og:description" content="찍어도 내 느낌이 안 나던 영상, 16주 뒤엔 내 손으로 끝낸 한 편.">
 <meta property="og:url" content="https://class.flowmedia.co.kr/">
-<meta property="og:image" content="https://class.flowmedia.co.kr/img/hero.jpg">
-<style>body{margin:0}</style>
+<meta property="og:image" content="https://class.flowmedia.co.kr/img/vlog-after.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:"SCD";font-weight:900;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-9Black.woff") format("woff")}
+@font-face{font-family:"SCD";font-weight:600;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-6Bold.woff") format("woff")}
+:root{
+  --ink:#0f1a30;      /* 채널아트의 짙은 남색 */
+  --table:#eceef1;    /* 편집실 라이트 테이블 */
+  --sheet:#ffffff;
+  --mute:#5d6778;
+  --line:#cfd4dc;
+  --go:#e79b43;       /* 주황은 누르는 곳에만 */
+  --w:680px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--table);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,figure,blockquote,dl{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 22px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+
+/* 맨 위 */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,26,48,.94);color:#fff;backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
+.mark{font-family:"SCD";font-weight:900;font-size:15px;letter-spacing:.02em}
+.mark span{font-weight:600;opacity:.6;margin-left:8px}
+.btn{display:inline-block;background:var(--go);color:#1b1406;font-weight:700;text-decoration:none;border:0;border-radius:6px;padding:9px 16px;font-size:15px;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.06)}
+
+/* 첫 화면 */
+.hero{background:var(--ink);color:#fff;padding:44px 0 0}
+.hero h1{font-family:"SCD","Pretendard Variable",sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.3;font-size:clamp(24px,6.6vw,44px)}
+.hero h1 span{display:block;color:#8f9bb3}
+.hero .name{margin-top:18px;font-size:15px;color:#b9c2d4}
+.hero .cta{margin:26px 0 34px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hero .cta small{color:#b9c2d4;font-size:14px}
+.hero .btn{padding:14px 22px;font-size:17px}
+
+/* 원본·완성 넘겨 보기 */
+.wipe{position:relative;margin:0 auto;max-width:980px;background:#000;user-select:none;touch-action:pan-y;overflow:hidden}
+.wipe img{width:100%;height:auto;pointer-events:none}
+.wipe .aft{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p,50%))}
+.wipe .aft img{height:100%;object-fit:cover}
+.wipe .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;transform:translateX(-1px)}
+.wipe .bar::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.wipe .bar::before{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;font-size:9px;letter-spacing:2px;color:var(--ink);white-space:nowrap}
+.wipe .tag{position:absolute;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;padding:3px 9px;border-radius:3px}
+.wipe .tag.l{left:10px}.wipe .tag.r{right:10px}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cap{font-size:14px;color:var(--mute);padding:10px 22px 0;max-width:var(--w);margin:0 auto}
+.hero .cap{color:#b9c2d4;padding-bottom:30px}
+
+/* 본문 */
+section{padding:64px 0}
+section + section{border-top:1px solid var(--line)}
+h1,h2,.left p,.ask{text-wrap:balance}
+h2{font-family:"SCD";font-weight:900;font-size:clamp(22px,5.6vw,30px);line-height:1.35;letter-spacing:-.02em;margin-bottom:22px}
+p + p{margin-top:14px}
+.ask{font-family:"SCD";font-weight:900;font-size:clamp(21px,5.6vw,30px);line-height:1.5;margin:30px 0}
+.tried{margin-top:18px}
+.tried li{padding:16px 0;border-top:1px solid var(--line)}
+.tried li:last-child{border-bottom:1px solid var(--line)}
+.why{background:var(--sheet)}
+.why strong{font-weight:700;background:linear-gradient(transparent 62%,rgba(231,155,67,.38) 0)}
+.fig{margin-top:34px}
+
+.keep li{background:var(--sheet);border-left:4px solid var(--ink);padding:20px 20px 20px 18px;margin-top:14px}
+.keep h3{font-size:19px;font-weight:700;margin-bottom:6px;line-height:1.5}
+
+.voice{background:var(--sheet)}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.score b{font-family:"SCD";font-weight:900;font-size:44px;line-height:1}
+.score span{color:var(--mute);font-size:15px}
+blockquote{font-size:19px;line-height:1.75;padding-left:18px;border-left:3px solid var(--line)}
+blockquote footer{font-size:14px;color:var(--mute);margin-top:10px}
+
+/* 16주: 타임라인의 클립처럼 */
+.sub{color:var(--mute);margin-bottom:18px}
+.tl li{display:grid;grid-template-columns:76px 1fr;margin-top:6px}
+.tl .wk{background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:16px 0 0 12px;font-variant-numeric:tabular-nums;border-radius:4px 0 0 4px}
+.tl .clip{background:var(--sheet);padding:14px 16px 16px;border-radius:0 4px 4px 0}
+.tl h3{font-family:"SCD";font-weight:900;font-size:20px;margin-bottom:4px}
+.tl p{font-size:16px;line-height:1.7}
+.tl small{display:block;color:var(--mute);font-size:14px;margin-top:6px;line-height:1.6}
+.note{margin-top:20px;font-size:15px;color:var(--mute)}
+
+.bring li{padding-left:18px;position:relative;margin-top:12px}
+.bring li::before{content:"";position:absolute;left:0;top:.78em;width:7px;height:2px;background:var(--ink)}
+.refund{margin-top:28px;background:var(--sheet);border:1px solid var(--ink);padding:20px;font-weight:600;line-height:1.7}
+
+section.left{background:var(--ink);color:#fff;border-top:0}
+.left h2{color:#8f9bb3;font-size:17px;font-family:inherit;font-weight:600;letter-spacing:0}
+.left p{font-family:"SCD";font-weight:900;font-size:clamp(21px,5.4vw,29px);line-height:1.55}
+.left p + p{margin-top:20px}
+
+section.info{border-top:0}
+.info dt{font-size:14px;color:var(--mute);margin-top:18px}
+.info dd{margin:2px 0 0;font-weight:600}
+.tiers{margin-top:26px;border-top:2px solid var(--ink)}
+.tiers li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tiers span{font-size:16px}
+.tiers b{font-family:"SCD";font-weight:900;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tiers .part b{font-size:18px}
+
+/* 신청 */
+.apply{background:var(--sheet);scroll-margin-top:54px}
+.apply .how{color:var(--mute);margin-bottom:26px}
+.fld{margin-top:20px}
+label.t,legend{display:block;font-weight:700;font-size:16px;margin-bottom:8px;padding:0}
+label.t i{font-style:normal;font-weight:500;color:var(--mute);font-size:14px;margin-left:6px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:var(--ink);background:var(--table);border:1px solid var(--line);border-radius:6px;padding:13px 14px}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;margin:20px 0 0;padding:0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:6px;margin-top:8px;cursor:pointer;line-height:1.55}
+.opt input{margin-top:5px;accent-color:var(--ink);flex:none;width:17px;height:17px}
+.opt:has(input:checked){border-color:var(--ink);background:var(--table)}
+.terms{font-size:14px;color:var(--mute);line-height:1.7;margin:6px 0 4px}
+.apply .btn{width:100%;padding:17px;font-size:18px;margin-top:26px}
+.apply .btn[disabled]{opacity:.55;cursor:default}
+.msg{margin-top:14px;font-weight:600;min-height:1.75em}
+.msg.err{color:#b3261e}
+.done{padding:26px 20px;border:1px solid var(--ink);background:var(--table)}
+.done h3{font-family:"SCD";font-weight:900;font-size:21px;margin-bottom:8px}
+
+footer.end{padding:34px 0 60px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+
+@media(min-width:760px){
+  body{font-size:18px}
+  section{padding:88px 0}
+  .hero{padding-top:72px}
+  .tl li{grid-template-columns:110px 1fr}
+  .tl .wk{font-size:15px;padding-left:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<style>
-/* Layout: 감독의 작업 노트 — 실제 현장 사진이 면을 채우고, 글은 왼쪽 정렬 한 단, 장식 없이 사진·여백·글자 크기로만 위계를 만든다 */
-:root{
-  --paper:#F4F5F6;      /* 남색 쪽으로 기운 밝은 회색 */
-  --ink:#16263F;        /* 브랜드 남색, 본문 글자 */
-  --ink-2:#4A5A72;      /* 보조 글자 */
-  --ink-3:#7A879A;      /* 캡션 */
-  --rule:#D5DAE1;       /* 구분선 */
-  --cta:#E79B43;        /* 브랜드 주황, 버튼에만 */
-  --cta-ink:#16263F;
-  --dark:#16263F;       /* 사진 뒤 어두운 면 */
-  --f-sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --s-1:13px; --s0:16px; --s1:19px; --s2:24px; --s3:34px; --s4:clamp(30px,5.2vw,58px);
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:var(--s0);line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-.wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
-.cap{font-family:var(--f-mono);font-size:12px;letter-spacing:.02em;color:var(--ink-3)}
-h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.3;text-wrap:balance}
-h2{font-size:var(--s3)}
-p{margin:0}
-section{padding-block:clamp(56px,9vw,112px);border-top:1px solid var(--rule)}
-
-.draft{background:var(--ink);color:var(--paper);font-family:var(--f-mono);font-size:12px;padding-block:8px;text-align:center}
-.draft .wrap{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap}
-
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{height:26px;width:auto}
-.brand span{font-size:var(--s-1);color:var(--ink-2);border-left:1px solid var(--rule);padding-left:12px}
-.toplink{font-size:var(--s-1);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-
-.hero{padding-block:clamp(24px,5vw,56px) clamp(40px,6vw,72px);border-top:0}
-.hero h1{font-size:var(--s4);max-width:17em}
-.hero .lede{margin-top:24px;font-size:var(--s1);color:var(--ink-2);max-width:34em}
-.act{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-.btn{display:inline-block;background:var(--cta);color:var(--cta-ink);font-weight:700;font-size:var(--s0);padding:14px 26px;border-radius:4px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
-.btn:hover{filter:brightness(.96)}
-.btn:focus-visible,.toplink:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.act small{color:var(--ink-3);font-size:var(--s-1)}
-.credits{margin-top:40px;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:var(--s-1);color:var(--ink-2)}
-.credits b{font-weight:600;color:var(--ink)}
-.hero figure{margin:48px 0 0}
-.hero figure img{width:100%;aspect-ratio:16/8;object-fit:cover}
-figcaption{margin-top:10px}
-
-/* 결과물 */
-.result-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:40px}
-.ba{position:relative;overflow:hidden;background:var(--dark);aspect-ratio:16/9;max-width:100%;user-select:none}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ba .before{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
-.ba .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--paper);transform:translateX(-1px);pointer-events:none}
-.ba .tag{position:absolute;bottom:12px;font-family:var(--f-mono);font-size:12px;color:var(--paper);background:rgba(22,38,63,.72);padding:3px 8px}
-.ba .tag.l{left:12px}.ba .tag.r{right:12px}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.quote{font-size:var(--s1);line-height:1.75;margin:0}
-.quote::before{content:"“";display:block;font-size:44px;line-height:.6;color:var(--cta);margin-bottom:12px}
-.score{margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);display:grid;gap:4px}
-.score strong{font-size:var(--s3);font-weight:600;font-variant-numeric:tabular-nums}
-
-/* 문제 */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;margin-top:8px}
-.say{list-style:none;padding:0;margin:0;display:grid}
-.say li{padding-block:14px;border-bottom:1px solid var(--rule);font-size:var(--s1)}
-.say li:first-child{border-top:1px solid var(--rule)}
-.answer{font-size:var(--s1);color:var(--ink-2);display:grid;gap:18px;align-content:start}
-.answer b{color:var(--ink);font-weight:600}
-
-/* 감독 노트 */
-.note{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:start}
-.note img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.note .body{display:grid;gap:20px;font-size:var(--s1);max-width:32em}
-.note .sign{font-size:var(--s0);color:var(--ink-2)}
-.cv{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:var(--s-1);color:var(--ink-2)}
-
-/* 현장 */
-.field{margin-top:40px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.field img{width:100%;height:100%;object-fit:cover}
-.field .a{grid-column:span 4;aspect-ratio:16/10}
-.field .b{grid-column:span 2}
-.field .c{grid-column:span 2;aspect-ratio:4/3}
-
-/* 커리큘럼 */
-.steps{margin-top:40px;display:grid;border-top:2px solid var(--ink)}
-.step{display:grid;grid-template-columns:72px minmax(0,180px) minmax(0,1fr);gap:16px 24px;padding-block:22px;border-bottom:1px solid var(--rule);align-items:baseline}
-.step .n{white-space:nowrap;font-family:var(--f-mono);font-size:var(--s-1);color:var(--ink-3)}
-.step h3{font-size:var(--s2)}
-.step h3 span{font-size:var(--s-1);font-weight:500;color:var(--ink-3);margin-left:8px}
-.step p{color:var(--ink-2)}
-.meta{margin-top:20px;font-size:var(--s-1);color:var(--ink-2)}
-
-/* 후기 */
-.reviews{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.reviews blockquote{margin:0;display:grid;gap:14px;align-content:start}
-.reviews blockquote p{font-size:var(--s0);line-height:1.8}
-
-/* 수강료 */
-.price{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
-.opt{padding:28px 28px 28px 0;display:grid;gap:10px;align-content:start}
-.opt+.opt{border-left:1px solid var(--rule);padding-left:28px}
-.opt .amt{font-size:var(--s3);font-weight:600;font-variant-numeric:tabular-nums}
-.opt .amt del{font-size:var(--s1);font-weight:400;color:var(--ink-3);margin-right:8px}
-.opt .amt small{font-size:var(--s0);font-weight:500}
-.opt p{color:var(--ink-2)}
-.terms{margin-top:28px;display:grid;gap:8px;font-size:var(--s0);color:var(--ink-2);border-top:1px solid var(--rule);padding-top:20px}
-.terms b{color:var(--ink);font-weight:600}
-
-/* 상담 — 본문과 같은 종이 바탕, 굵은 남색 선으로 시작하고 입력칸만 흰 면 */
-.apply{border-top:2px solid var(--ink)}
-.apply .lede{color:var(--ink-2);margin-top:12px;max-width:34em}
-.apply-grid{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:48px;align-items:start}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
-.flow{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--rule)}
-.flow li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 12px;padding-block:16px;border-bottom:1px solid var(--rule);font-size:var(--s0)}
-.flow .n{font-family:var(--f-mono);font-size:var(--s-1);color:var(--ink-3);padding-top:3px}
-.flow small{grid-column:2;color:var(--ink-3);font-size:var(--s-1)}
-.fld{display:grid;gap:8px;min-width:0}
-.fld.full{grid-column:1/-1}
-label,.lg{font-size:var(--s-1);font-weight:600;color:var(--ink)}
-input[type=text],input[type=tel],textarea,select{width:100%;font:inherit;font-size:var(--s0);padding:12px 14px;border:1px solid var(--rule);background:#FFFFFF;color:var(--ink);border-radius:3px}
-input::placeholder,textarea::placeholder{color:var(--ink-3)}
-textarea{min-height:110px;resize:vertical}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{font-weight:400;border:1px solid var(--rule);background:#FFFFFF;padding:8px 12px;border-radius:3px;display:flex;gap:8px;align-items:center;cursor:pointer}
-.chips input{accent-color:var(--ink)}
-.formnote{grid-column:1/-1;font-size:var(--s-1);color:var(--ink-3)}
-footer{color:var(--ink-3);font-size:var(--s-1);padding-block:28px 40px;border-top:1px solid var(--rule)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
-
-/* v6 섹션 */
-.glance{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:var(--s1);font-weight:600}
-.glance span{font-family:var(--f-mono);font-size:var(--s-1);color:var(--ink-3);font-weight:400;margin-right:8px}
-
-.agree{display:flex;gap:10px;align-items:flex-start;font-weight:500}.agree small{color:var(--ink-3);font-weight:400}.agree input{margin-top:5px;accent-color:var(--ink)}
-
-.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:start}
-.story .kicker,.story h2{grid-column:1/-1}
-.story-body{display:grid;gap:16px;font-size:var(--s1);color:var(--ink-2);max-width:32em}
-.story-body b{color:var(--ink);font-weight:600}
-.pull-q{margin:0;padding:24px 0 0;border-top:2px solid var(--ink);display:grid;gap:12px}
-.pull-q p{font-size:var(--s1);line-height:1.7}
-.set{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:20px 40px;padding-block:36px;border-bottom:1px solid var(--rule);align-items:start}
-.set:first-of-type{margin-top:36px;border-top:2px solid var(--ink)}
-.set .n{font-family:var(--f-mono);font-size:var(--s-1);color:var(--ink-3);padding-top:4px}
-.set-main{display:grid;gap:10px}
-.set-p{font-size:var(--s-1);color:var(--ink-3)}
-.set-main h3{font-size:var(--s2)}
-.set-main>p:last-child{color:var(--ink-2)}
-.set-proof{display:grid;gap:18px;min-width:0}
-.set-proof .steps{margin-top:0}
-.set-proof .step{grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding-block:14px}
-.set-proof .step h3{font-size:var(--s1)}
-.set-proof .step p{grid-column:2;font-size:var(--s-1)}
-.set-proof .step .n{grid-row:span 2}
-
-.band{background:var(--ink);color:var(--paper);font-size:var(--s-1);padding-block:10px}
-.band .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}
-.band a{color:var(--cta);font-weight:700;text-underline-offset:3px}
-.rebut{margin-top:72px;display:grid;gap:6px;font-size:var(--s2);line-height:1.5}
-.rebut span{color:var(--ink-3)}
-.rebut b{font-weight:700;text-wrap:balance}
-.midcta{margin-top:40px;padding-top:24px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-.midcta span{font-size:var(--s1);color:var(--ink-2)}
-.proofline{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:var(--s0);color:var(--ink-2)}
-.proofline b{color:var(--ink);font-weight:600;margin-right:8px}
-.info{margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
-.info div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:16px 16px 16px 0;border-bottom:1px solid var(--rule)}
-.info dt{font-size:var(--s-1);color:var(--ink-3);padding-top:2px}
-.info dd{margin:0}
-.faq{margin-top:32px;display:grid;border-top:2px solid var(--ink)}
-.faq details{border-bottom:1px solid var(--rule);padding-block:18px}
-.faq summary{cursor:pointer;font-size:var(--s1);font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--ink-3);font-weight:400}
-.faq details[open] summary::after{content:"−"}
-.faq p{margin-top:10px;color:var(--ink-2);max-width:40em}
-
-.wait{background:#FFFFFF;border-top:2px solid var(--ink)}
-.w-k{font-size:var(--s-1);font-weight:700;color:var(--cta);margin-bottom:10px}
-.crit{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.crit li{display:grid;gap:8px;align-content:start}
-.crit .n,.feat .n{font-family:var(--f-mono);font-size:var(--s-1);color:var(--ink-3)}
-.crit b{font-size:var(--s1);font-weight:600}
-.crit span:last-child{color:var(--ink-2)}
-.rv{margin-top:36px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:48px;align-items:start}
-.rv .score{border-bottom:0;padding-bottom:0}
-.rv-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.feat{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:2px solid var(--ink);padding-top:28px}
-.feat>div{display:grid;gap:10px;align-content:start}
-.feat h3{font-size:var(--s1)}
-.feat p{color:var(--ink-2)}
-.point{margin-top:24px;font-size:var(--s1);color:var(--ink-2)}
-.point b{color:var(--ink);margin-right:8px}
-
-.scar{padding-block:22px;border-top:1px solid var(--rule);background:#E9ECF0}
-.scar .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
-.scar p{font-size:var(--s1)}
-.tbl-wrap{margin-top:40px;overflow-x:auto}
-.cmp{width:100%;min-width:640px;border-collapse:collapse;font-size:var(--s0)}
-.cmp th,.cmp td{text-align:left;padding:16px 18px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-.cmp thead th{border-bottom:2px solid var(--ink);font-size:var(--s-1);color:var(--ink-3);font-weight:600}
-.cmp tbody th{font-weight:600;width:22%}
-.cmp td{color:var(--ink-2)}
-.cmp .us{color:var(--ink);font-weight:600;background:#FFFFFF;padding-left:18px}
-.cmp thead .us{color:var(--ink)}
-
-.kicker{font-size:var(--s-1);color:var(--ink-3);margin-bottom:14px}
-.proof{margin-top:48px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
-.proof-side{display:grid;gap:22px}
-.score{display:grid;gap:4px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
-.score strong{font-size:var(--s3);font-weight:600;font-variant-numeric:tabular-nums}
-.score strong span{font-size:var(--s1);font-weight:400;color:var(--ink-3)}
-.q{margin:0;padding-left:14px;border-left:2px solid var(--cta)}
-.q p{font-size:var(--s0);line-height:1.75}
-.sub{margin-top:14px;color:var(--ink-2);font-size:var(--s1)}
-.case{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:2px solid var(--ink);padding-top:28px}
-.case-item{display:grid;gap:12px;align-content:start;min-width:0}
-.case-item p{color:var(--ink-2)}
-.case-item .pull{color:var(--ink);font-size:var(--s1);line-height:1.7}
-.how{list-style:none;margin:0;padding:0;display:grid;border-top:2px solid var(--ink)}
-.how li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding-block:22px;border-bottom:1px solid var(--rule);font-size:var(--s1)}
-.how .n{font-family:var(--f-mono);font-size:var(--s-1);color:var(--ink-3);padding-top:6px}
-.how b,.limit b{font-weight:600}
-.limit{display:grid;gap:16px;font-size:var(--s1);color:var(--ink-2)}
-.limit b{color:var(--ink)}
-.gain{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
-.gain li{display:grid;gap:6px;padding:24px 24px 24px 0;align-content:start}
-.gain li+li{border-left:1px solid var(--rule);padding-left:24px}
-.gain b{font-size:var(--s1);font-weight:600}
-.gain span{color:var(--ink-2);font-size:var(--s0)}
-@media (max-width:820px){
-  .proof,.case,.gain,.crit,.rv,.rv-q,.feat,.info,.story{grid-template-columns:minmax(0,1fr)}
-  .set{grid-template-columns:minmax(0,1fr)}
-  .rebut{font-size:var(--s1)}
-  .gain li,.gain li+li{padding:20px 0;border-left:0}
-  .gain li+li{border-top:1px solid var(--rule)}
-  .result-grid,.two,.note,.reviews,.price,.apply-grid{grid-template-columns:minmax(0,1fr)}
-  .note img{max-width:320px}
-  .opt,.opt+.opt{padding:24px 0;border-left:0}
-  .opt+.opt{border-top:1px solid var(--rule)}
-  .field{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .field .a{grid-column:span 2}.field .b,.field .c{grid-column:span 1;aspect-ratio:1}
-  .step{grid-template-columns:60px minmax(0,1fr);gap:8px 14px}
-  .step p{grid-column:2}
-  form{grid-template-columns:minmax(0,1fr)}
-  .hero figure img{aspect-ratio:4/3}
-}
-@media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
-</style>
-
-<div class="band"><div class="wrap"><span>이번 기수 10명 · 첫 수업 후 맞지 않으면 전액 환불</span><a href="#apply">상담 신청</a></div></div>
-
-<header><div class="wrap">
-  <a class="brand" href="#top" id="top"><img src="img/logo.png" alt="FLOW MEDIA"><span>플로우클래스</span></a>
-  <a class="toplink" href="#apply">상담 신청</a>
-</div></header>
+<header class="top">
+  <div class="wrap">
+    <div class="mark">플로우클래스<span>올인원</span></div>
+    <a class="btn" href="#apply">신청하기</a>
+  </div>
+</header>
 
 <main>
-<section class="hero"><div class="wrap">
-  <p class="kicker">영상독학 추노꾼 고정 댓글에서 오셨다면</p>
-  <h1>카메라를 뭘 쥐여줘도 프로처럼 찍는 사람들, 차이는 장비가 아니라 기준입니다.</h1>
-  <p class="lede">8년차 영상 감독 최춘호가 기획, 촬영, 편집, 색보정의 기준을 한 흐름으로 잡아 드리는 오프라인 수업입니다.</p>
-  <div class="act">
-    <a class="btn" href="#apply">무료 상담 신청</a>
-    <small>첫 수업 후 맞지 않으면 48시간 안에 전액 환불해 드립니다.</small>
-  </div>
-  <div style="margin-top:48px">
-    <div class="ba" id="ba" style="--x:50%">
-        <img src="img/after.jpg" alt="색보정 후: 피부와 소파 색이 살아나고 대비가 잡힌 화면">
-        <img class="before" src="img/before.jpg" alt="색보정 전: 회색빛이 돌고 대비가 낮은 원본 화면">
-        <span class="line"></span>
-        <span class="tag l">보정 전</span><span class="tag r">보정 후</span>
-        <input type="range" id="baRange" min="0" max="100" value="50" aria-label="보정 전과 후 비교 위치">
-      </div>
-    <p class="cap" style="margin-top:10px">색보정 원데이클래스 참가자 도○○ 님 결과물 · 같은 클립의 보정 전과 후 · 좌우로 밀어서 비교</p>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="story">
-    <p class="kicker">처음부터 이랬던 건 아닙니다</p>
-    <h2>저도 더 좋은 영상을 찍고 싶어서, 카메라부터 바꿨습니다</h2>
-    <div class="story-body">
-      <p>8년 동안 A7C2, FX3, FX6까지 카메라를 바꿔 왔습니다. 다 합치면 수천만 원입니다.</p>
-      <p>그런데 FX3를 처음 샀을 때, 저는 그 카메라를 절반도 제대로 쓰지 못했습니다. 그리고 결과물이 확 달라진 것도, 장비를 바꿨을 때가 아니었습니다.</p>
-      <p>그때 누가 기준 하나만 알려 줬어도, 몇 년과 수천만 원 중 꽤 많이 아꼈을 겁니다.</p>
-      <p><b>그런데 이걸 겪는 건 저뿐만이 아니었습니다.</b></p>
+<div class="hero">
+  <div class="wrap">
+    <h1><span>찍어도 내 느낌이 안 나던 영상,</span>16주 뒤엔 내 손으로 끝낸 한 편</h1>
+    <p class="name">『플로우클래스 올인원』</p>
+    <div class="cta">
+      <a class="btn" href="#apply">신청하기</a>
+      <small>지금 결제하지 않으셔도 됩니다</small>
     </div>
-    <blockquote class="pull-q"><p>“똑같은 S-Log3 원본인데 저만 보정 관용도가 많이 떨어지는 것 같습니다. 유튜브를 뒤져봐도 기초적인 것 외에 알 수가 없어서 너무 답답했습니다.”</p><span class="cap">색보정 원데이클래스 참가 신청서에 적힌 고민</span></blockquote>
   </div>
-</div></section>
+  <figure>
+    <div class="wipe" style="--p:50%">
+      <img src="img/rose-before.jpg" alt="원본 화면. 색이 옅고 뿌연 장미 덤불" width="800" height="318">
+      <div class="aft"><img src="img/rose-after.jpg" alt="원데이 수강생이 고친 화면. 잎과 꽃 색이 또렷한 장미 덤불" width="800" height="318"></div>
+      <div class="bar" aria-hidden="true"></div>
+      <span class="tag l">원본</span><span class="tag r">원데이 수강생 결과</span>
+      <input type="range" min="0" max="100" value="50" aria-label="원본과 수강생 결과 넘겨 보기">
+    </div>
+    <figcaption class="cap">위 사진은 색보정 원데이 클래스에서 수강생분이 직접 고친 화면입니다. 가운데 손잡이를 좌우로 밀어 보세요.</figcaption>
+  </figure>
+</div>
 
-<section><div class="wrap">
-  <div class="two">
-    <h2>보통 이런 상태에서 막힙니다</h2>
-    <ul class="say">
-      <li>카메라를 샀는데 결과물이 아마추어 같다</li>
-      <li>색보정을 배웠는데 S-Log3 영상에 적용을 못 한다</li>
-      <li>편집과 촬영을 따로 배웠는데 연결이 안 된다</li>
-      <li>강의를 여러 개 들었는데 실무에서 막힌다</li>
-      <li>기획부터 납품까지 혼자 하고 싶은데 어디서 시작할지 모른다</li>
+<section>
+  <div class="wrap">
+    <p>브이로그를 찍어 보면 다들 비슷한 데서 막힙니다.</p>
+    <p>분명 예쁜 걸 찍었는데 틀어 보면 내가 원했던 느낌이 안 납니다.<br>레퍼런스 영상처럼 하고 싶은데 어디서부터 다른지 모르겠고요.</p>
+    <p class="ask">카메라가 문제일까요?<br>편집이 문제일까요?<br>색보정이 문제일까요?</p>
+    <p>보통은 하나씩 해 봅니다.</p>
+    <ul class="tried">
+      <li>카메라를 바꾸면 화질은 좋아지는데 느낌은 그대로입니다.</li>
+      <li>촬영 강의, 편집 강의를 따로 들으면 각각은 알게 되지만 막상 한 편을 만들려고 하면 이어지지가 않습니다.</li>
+      <li>LUT나 필터를 사서 얹으면 그럴듯해 보여도 남이 만든 색이라 내 영상마다 다르게 먹습니다.</li>
     </ul>
   </div>
-</div></section>
+</section>
 
-<section><div class="wrap">
-  <div class="two">
-    <h2>그래서 장비를 또 바꾸면, 결과물은 그대로입니다</h2>
-    <div class="limit">
-      <p>원데이클래스에서 참가자들에게 제 유튜브 영상 하나를 보여 드리고 "카메라 몇 대로 찍었을까요?"라고 물었습니다. 대부분 쉽게 못 맞히셨습니다.</p>
-      <p>그 영상은 A7C2, FX3, FX6 세 대로 찍었습니다. 200만 원대부터 800만 원대까지 가격 차이가 꽤 나는 카메라들이 한 영상 안에 섞여 있었습니다.</p>
-      <p><b>얼마짜리 카메라를 쓰느냐보다, 무엇을 아느냐에 따라 결과물이 달라집니다.</b></p>
-    </div>
+<section class="why">
+  <div class="wrap">
+    <p>저는 8년 동안 영상을 찍고 자르고 색을 만지면서 이유를 알게 됐습니다.</p>
+    <p>느낌은 한 군데서 생기지 않습니다. 어떤 느낌으로 찍을지 정하고, 그 느낌대로 찍고, 그 느낌대로 자르고, 마지막에 색으로 마무리할 때 나옵니다.</p>
+    <p><strong>카메라·편집·색이 따로 놀면 하나하나 잘해도 내 느낌이 남지 않습니다.</strong></p>
   </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="two">
-    <div>
-      <h2>혼자 기준을 잡는 방법</h2>
-      <p class="sub">꼭 저한테 안 배우셔도 됩니다. 이 두 가지만 되면 기준은 잡힙니다.</p>
+  <figure class="fig">
+    <div class="wipe" style="--p:50%">
+      <img src="img/vlog-before.jpg" alt="원본. 비 오는 날 가로수길, 색이 탁하고 흐린 화면" width="772" height="432" loading="lazy">
+      <div class="aft"><img src="img/vlog-after.jpg" alt="완성본. 같은 가로수길, 나무의 초록과 벽돌 길의 붉은색이 살아난 화면" width="772" height="432" loading="lazy"></div>
+      <div class="bar" aria-hidden="true"></div>
+      <span class="tag l">원본</span><span class="tag r">완성</span>
+      <input type="range" min="0" max="100" value="50" aria-label="원본과 완성본 넘겨 보기">
     </div>
-    <ol class="how">
-      <li><span class="n">1</span><p><b>S-Log3 원본 하나를 정해서</b> 매일 같은 컷을 직접 Rec.709로 되돌려 봅니다.</p></li>
-      <li><span class="n">2</span><p><b>그 결과를 현업에서 색 만지는 사람에게</b> 한 달만 꾸준히 피드백 받습니다.</p></li>
+    <figcaption class="cap">같은 장면, 원본과 완성본 (제가 직접 찍고 편집하고 색보정한 감성 브이로그)</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>그래서 플로우클래스 올인원은 두 가지를 지킵니다</h2>
+    <ul class="keep">
+      <li><h3>한 사람이 처음부터 끝까지 가르칩니다</h3><p>기획, 촬영, 편집, 색보정을 제가 같은 기준으로 가르칩니다. 앞 단계에서 정한 느낌이 다음 단계로 그대로 이어집니다.</p></li>
+      <li><h3>16주 동안 내 영상 한 편을 끝까지 만듭니다</h3><p>목표는 단순합니다. 내가 원하는 느낌으로 기획하고, 찍고, 자르고, 색을 입힌 영상 한 편을 완성하는 것입니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="voice">
+  <div class="wrap">
+    <h2>원데이 클래스 수강생 이야기</h2>
+    <div class="score"><b>4.56</b><span>/ 5.0점 · 색보정 원데이 클래스 두 번, 참가자 9명 평균 만족도</span></div>
+    <blockquote>
+      <p>“그냥 보이는대로 감으로 대충 했었는데, … 색보정의 기본 개념만 배웠을 뿐인데도 영상 편집의 새로운 세상에 눈을 뜬 기분이에요!”</p>
+      <footer>원데이 클래스 수강생 후기</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>16주 커리큘럼</h2>
+    <p class="sub">파트마다 4주, 주 1회 2시간</p>
+    <ol class="tl">
+      <li><div class="wk">1~4주</div><div class="clip"><h3>기획</h3><p>어떤 느낌으로 만들지 먼저 정합니다.</p><small>레퍼런스 모으기, 무드보드, 콘티, 촬영 준비</small></div></li>
+      <li><div class="wk">5~8주</div><div class="clip"><h3>촬영</h3><p>정한 느낌대로 찍습니다.</p><small>카메라 세팅, 구도, 카메라 움직임, 짐벌·조명</small></div></li>
+      <li><div class="wk">9~12주</div><div class="clip"><h3>편집</h3><p>다빈치 리졸브로 장면을 고르고 리듬을 만듭니다.</p><small>컷, 음악·소리, 자막, 올릴 곳에 맞게 내보내기</small></div></li>
+      <li><div class="wk">13~16주</div><div class="clip"><h3>색보정</h3><p>원본 색을 정리하고 내가 원하는 느낌의 색을 만듭니다.</p><small>피부색, 장면 맞추기, 내 영상 한 편 완성</small></div></li>
     </ol>
+    <p class="note">이미 다른 건 할 줄 알고 한 파트만 배우고 싶은 분은 파트별로 들으셔도 됩니다.</p>
   </div>
-</div></section>
+</section>
 
-<section><div class="wrap">
-  <div class="two">
-    <h2>그런데 혼자서는 여기서 막힙니다</h2>
-    <div class="limit">
-      <p>주변에 봐 줄 사람이 없으면 2번이 안 됩니다. 혼자서는 어디서 무너지는지 모릅니다.</p>
-      <p>색만의 문제도 아닙니다. 기획에서 샷이 비어 있거나 촬영에서 노출이 틀어지면, 색보정에서 되돌릴 수 있는 범위가 줄어듭니다.</p>
-      <p><b>누군가 내 원본을 보면서 "여기가 틀렸다"고 짚어 주는 경험</b>이 있어야 기준이 잡힙니다.</p>
-    </div>
+<section>
+  <div class="wrap">
+    <h2>몸만 오셔도 됩니다</h2>
+    <ul class="bring">
+      <li>수업 시간에는 카메라와 장비, 다빈치 리졸브 유료 버전(Studio)까지 빌려 드립니다. (과제용 카메라 대여는 하지 않습니다)</li>
+      <li>처음 카메라를 잡는 분도 괜찮습니다. 10명 소수 대면 수업이라 한 분씩 화면을 봐 드립니다.</li>
+      <li>빠진 날은 보강해 드리고, 수업 밖에서 막히는 것도 언제든 물어보세요.</li>
+    </ul>
+    <p class="refund">1회차 수업을 듣고 “나랑 안 맞는다” 싶으면 48시간 안에 말씀해 주세요. 이유 묻지 않고 100% 환불해 드립니다.</p>
   </div>
-</div></section>
+</section>
 
-<section><div class="wrap">
-  <h2>플로우클래스는 그 자리를 채웁니다</h2>
-  <ul class="glance"><li><span>01</span>내 원본을 그 자리에서</li><li><span>02</span>네 단계를 한 흐름으로</li><li><span>03</span>지금도 납품하는 현장의 순서</li></ul>
-  <article class="set">
-    <span class="n">01</span>
-    <div class="set-main">
-      <p class="set-p">내 원본 어디서 무너지는지 혼자서는 모릅니다</p>
-      <h3>내 원본을 그 자리에서 짚습니다</h3>
-      <p>직접 찍은 영상을 가져오면 기획, 촬영, 편집, 색보정 중 어디서 막혔는지 같이 봅니다. 오프라인 대면, 한 기수 10명이라 가능한 방식입니다.</p>
-    </div>
-    <div class="set-proof">
-      <div class="score">
-        <strong>4.4 <span>/ 5</span></strong>
-        <span class="cap">원데이클래스 참가자 5명 만족도 평균 · 2026년 8월 무기명 설문</span>
-      </div>
-      <blockquote class="q"><p>유튜브로 하는 것보다 대면 교육이 훨씬 더 쏙쏙 와 닿았네요. 개개인 궁금증도 해결해 주셔서 좋았습니다.</p></blockquote>
-      <blockquote class="q"><p>그냥 보이는대로 감으로 대충 했었는데 … 색보정의 기본 개념만 배웠을 뿐인데도 영상 편집의 새로운 세상에 눈을 뜬 기분이에요!</p></blockquote>
-    </div>
-  </article>
-  <article class="set">
-    <span class="n">02</span>
-    <div class="set-main">
-      <p class="set-p">단계를 따로 배우면 앞 단계의 실수를 뒤에서 못 찾습니다</p>
-      <h3>네 단계를 한 흐름으로 배웁니다</h3>
-      <p>한 강사가 기획부터 색보정까지 이어서 가르치기 때문에, 앞 단계의 선택이 뒤에서 어떻게 드러나는지 보입니다.</p>
-    </div>
-    <div class="set-proof"><div class="steps">
-    <div class="step"><span class="n">1–4주</span><h3>기획<span>4주</span></h3><p>외주 전체 흐름과 클라이언트 미팅, 레퍼런스·무드보드·스크립트, 스토리보드와 콘티, 샷리스트와 프리프로덕션 체크리스트</p></div>
-    <div class="step"><span class="n">5–8주</span><h3>촬영<span>4주</span></h3><p>ISO·셔터·조리개·S-Log3·구도, 달리·아크·틸트와 DJI RS3 Pro 운용, 조명, 오디오와 멀티캠 세팅, 실전 촬영 실습</p></div>
-    <div class="step"><span class="n">9–12주</span><h3>편집<span>4주</span></h3><p>DaVinci 환경과 컷 편집, B-roll, Match Cut·Magic Mask·AI 편집, 오디오·자막·모션그래픽, 납품 포맷과 플랫폼별 규격</p></div>
-    <div class="step"><span class="n">13–16주</span><h3>색보정<span>4주</span></h3><p>파형·벡터스코프와 1차 보정, S-Log3→Rec.709·CST 파이프라인·LUT, 스킨톤과 장르별 색감 설계, 포트폴리오 완성</p></div>
-  </div></div>
-  </article>
-  <article class="set">
-    <span class="n">03</span>
-    <div class="set-main">
-      <p class="set-p">현장에서 실제로 쓰는 순서는 현장에 있는 사람만 압니다</p>
-      <h3>지금도 납품하는 현장의 순서 그대로</h3>
-      <p>공공기관, 공연, 기업 홍보 영상을 납품하는 현장의 순서와 장비로 수업합니다.</p>
-    </div>
-    <div class="set-proof"><ul class="proofline" style="margin:0;display:grid;gap:10px">
-      <li><b>공공기관 납품</b>화성시 · 완주군 · 전라북도문화재단</li>
-      <li><b>뮤직비디오</b>100만 뷰</li>
-      <li><b>최근 현장</b>공연 · 인터뷰 · 매장 촬영 (아래 사진)</li>
-    </ul></div>
-  </article>
-  <div class="field">
-    <img class="a" src="img/f1.jpg" alt="창고 스튜디오에서 피아노 연주를 크레인과 카메라로 촬영하는 모습">
-    <img class="b" src="img/f2.jpg" alt="레슬링 체육관에서 인터뷰를 촬영하는 카메라와 모니터">
-    <img class="c" src="img/f3.jpg" alt="FLOW MEDIA 배터리를 단 카메라 너머로 보이는 무대 모니터">
-    <img class="c" src="img/f4.jpg" alt="초록 조명 무대를 카메라 모니터로 보는 장면">
-    <img class="c" src="img/f5.jpg" alt="기타 매장에서 촬영 중인 카메라와 모니터">
+<section class="left">
+  <div class="wrap">
+    <h2>16주 뒤 손에 남는 것</h2>
+    <p>기획부터 색까지 내 손으로 끝낸 영상 한 편.</p>
+    <p>그리고 다음 영상도 같은 순서로 혼자 만들 수 있는 기준.</p>
+    <p>남의 필터를 고르는 대신, 내 느낌이 나는 영상을 직접 만들게 됩니다.</p>
   </div>
-  <p class="cap" style="margin-top:10px">실제 촬영 현장 · 2025년 9~11월</p>
-  <h3 style="font-size:var(--s2);margin-top:72px">배우는 방법별로 비교하면</h3>
-  <div class="tbl-wrap"><table class="cmp">
-    <thead><tr><th scope="col"></th><th scope="col">유튜브로 독학</th><th scope="col">파트 하나만 단과 수강</th><th scope="col" class="us">플로우클래스</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">내 원본을 봐 주는 사람</th><td>없음</td><td>강의마다 다름</td><td class="us">그 자리에서 같이 봄</td></tr>
-      <tr><th scope="row">앞뒤 단계 연결</th><td>혼자 짜맞춰야 함</td><td>다른 파트는 따로</td><td class="us">한 강사가 네 단계를 이어서</td></tr>
-      <tr><th scope="row">장비</th><td>직접 준비</td><td>강의마다 다름</td><td class="us">없으면 빌려드림</td></tr>
-      <tr><th scope="row">질문</th><td>댓글로</td><td>강의마다 다름</td><td class="us">수업 밖에서도 언제든</td></tr>
-    </tbody></table></div>
-  <div class="midcta"><span>내 상황에 맞는 과정이 궁금하다면</span><a class="btn" href="#apply">무료 상담 신청</a></div>
-</div></section>
+</section>
 
-<section><div class="wrap">
-  <h2>수업 안내</h2>
-  <dl class="info">
-    <div><dt>일정</dt><dd>매주 1회 2시간</dd></div>
-    <div><dt>장소</dt><dd>수강생과 협의해서 정합니다</dd></div>
-    <div><dt>인원</dt><dd>한 기수 10명</dd></div>
-    <div><dt>대상</dt><dd>완전히 처음 시작하는 분도 가능</dd></div>
-    <div><dt>장비</dt><dd>없어도 됩니다. 수업용 장비를 빌려드립니다</dd></div>
-    <div><dt>자료</dt><dd>수업 자료 제공</dd></div>
-    <div><dt>결석</dt><dd>보강해 드립니다</dd></div>
-    <div><dt>질문</dt><dd>수업 밖에서도 언제든</dd></div>
-    <div><dt>수료 후</dt><dd>전체 과정 수료 시 외주 네트워크 연결</dd></div>
-  </dl>
-</div></section>
-
-<section><div class="wrap">
-  <h2>신청 전에 많이 망설이는 것들</h2>
-  <div class="faq">
-    <details open><summary>완전히 처음인데 따라갈 수 있나요?</summary><p>네. 처음 시작하는 분도 들을 수 있습니다. 지난 원데이클래스에 오신 다섯 분 중 세 분도 색보정을 한 번도 안 해 본 분이었습니다.</p></details>
-    <details><summary>카메라가 없어도 되나요?</summary><p>없어도 됩니다. 수업용 장비를 빌려드립니다.</p></details>
-    <details><summary>16주는 부담돼요.</summary><p>막힌 단계가 분명하면 한 단계(4주)만 들을 수 있습니다. 어디서 막히는지 모르겠다면 상담에서 같이 정합니다.</p></details>
-    <details><summary>빠지는 날이 생기면요?</summary><p>보강해 드립니다.</p></details>
-    <details><summary>수업 밖에서 궁금한 게 생기면요?</summary><p>언제든 물어보시면 됩니다.</p></details>
-    <details><summary>수업은 어디서 하나요?</summary><p>수강생과 협의해서 정합니다.</p></details>
+<section class="info">
+  <div class="wrap">
+    <h2>수강 안내 · 선착순 얼리버드</h2>
+    <dl>
+      <dt>진행</dt><dd>주 1회 2시간, 16주 / 오프라인 대면 수업</dd>
+      <dt>정원</dt><dd>한 기수 10명</dd>
+    </dl>
+    <ul class="tiers" aria-label="올인원 수강료, 신청 순서대로 자동 적용">
+      <li><span>1차 얼리버드 (선착순 3명)</span><b>130만 원</b></li>
+      <li><span>2차 얼리버드 (선착순 3명)</span><b>145만 원</b></li>
+      <li><span>정가 (이후 4명)</span><b>160만 원</b></li>
+      <li class="part"><span>파트별 수강 (4주)</span><b>파트마다 40만 원</b></li>
+    </ul>
+    <p class="note">올인원 수강료는 신청 순서대로 자동 적용됩니다.</p>
   </div>
-</div></section>
+</section>
 
-<section><div class="wrap">
-  <h2>왜 이 사람에게 배우나</h2>
-  <ul class="proofline">
-    <li><b>공공기관 납품</b>화성시 · 완주군 · 전라북도문화재단</li>
-    <li><b>뮤직비디오</b>100만 뷰</li>
-    <li><b>ICA</b>국제 컬러리스트 과정 이수</li>
-    <li><b>유튜브</b>「영상독학 추노꾼」 운영</li>
-  </ul>
-  <div style="margin-top:40px"><div class="note" style="margin-top:40px">
-    <img src="img/director.jpg" alt="망원 렌즈를 단 카메라를 들고 촬영하는 최춘호 감독">
-    <div class="body">
-      <h3 style="font-size:var(--s2)">최춘호 · 8년차 영상 감독</h3>
-      <p>저도 FX3를 처음 샀을 때 그 카메라를 절반도 제대로 쓰지 못했습니다. 공공기관 행사, 뮤직비디오, 기업 홍보 영상을 8년 동안 만들면서 어떤 장비가 들어와도 결과물을 똑같이 맞추는 일을 해 왔습니다.</p>
-      <p class="sign">최춘호 · FlowMedia 대표, 영상 감독</p>
-    </div>
-  </div></div>
-</div></section>
+<section class="apply" id="apply">
+  <div class="wrap">
+    <h2>신청 방법</h2>
+    <p class="how">지금 결제하지 않으셔도 됩니다. 아래에 성함과 연락처를 남겨 주시면 신청 순서대로 제가 직접 전화드려 일정과 장소를 안내해 드립니다. 얼리버드 가격은 신청서를 낸 순서로 정해집니다.</p>
 
-<section><div class="wrap">
-  <h2>16주 뒤에 손에 남는 것</h2>
-  <p class="sub">장비를 바꾸지 않아도 결과물을 바꿀 수 있는 기준. 그 기준으로 끝까지 만든 결과물이 남습니다.</p>
-  <ul class="gain">
-    <li><b>내 손으로 끝까지 만든 영상 한 편</b><span>기획부터 납품 포맷까지 직접 거친 결과물</span></li>
-    <li><b>포트폴리오</b><span>색보정 단계 마지막 주에 완성</span></li>
-    <li><b>외주 네트워크 연결</b><span>전체 과정 수료 후 지원</span></li>
-  </ul>
-</div></section>
-
-<section id="price"><div class="wrap">
-  <h2>수강료</h2>
-  <div class="price">
-    <div class="opt">
-      <span class="cap">막힌 단계가 분명할 때</span>
-      <h3 style="font-size:var(--s2)">단계별 수강</h3>
-      <div class="amt">40<small>만원</small></div>
-      <p>한 단계 4주. 기획, 촬영, 편집, 색보정 중 필요한 것만 고릅니다.</p>
-    </div>
-    <div class="opt">
-      <span class="cap">어디서 막히는지 모를 때</span>
-      <h3 style="font-size:var(--s2)">전체 과정</h3>
-      <div class="amt"><del>160만원</del>130<small>만원</small></div>
-      <p>16주. 기획부터 납품까지 한 편을 끝까지 완성합니다.</p>
-    </div>
+    <form id="f" novalidate>
+      <div class="fld"><label class="t" for="nm">성함</label><input type="text" id="nm" autocomplete="name" required></div>
+      <div class="fld"><label class="t" for="ph">연락처 <i>확인 후 직접 연락드립니다</i></label><input type="tel" id="ph" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></div>
+      <fieldset>
+        <legend>어떤 수강을 생각하세요?</legend>
+        <label class="opt"><input type="radio" name="course" value="올인원 16주" required>올인원 16주</label>
+        <label class="opt"><input type="radio" name="course" value="파트별 (기획 / 촬영 / 편집 / 색보정 중 상담 때 말씀)">파트별 (기획 / 촬영 / 편집 / 색보정 중 상담 때 말씀)</label>
+        <label class="opt"><input type="radio" name="course" value="아직 모르겠다, 상담받고 정하고 싶다">아직 모르겠다, 상담받고 정하고 싶다</label>
+      </fieldset>
+      <div class="fld"><label class="t" for="q">지금 영상 만들면서 가장 막히는 것 한 줄 <i>선택</i></label><textarea id="q" placeholder="예: 찍어도 레퍼런스 같은 느낌이 안 나요"></textarea></div>
+      <fieldset>
+        <legend>개인정보 수집 동의</legend>
+        <p class="terms">1. 수집·이용 목적: 수강 상담 연락<br>2. 수집 항목: 성함, 휴대폰 번호<br>3. 보유·이용 기간: 목적 달성 시 또는 동의 철회 시까지. 단, 관련 법령에 보관 의무가 있으면 그 기간까지<br>4. 동의를 거부할 권리가 있으며, 거부하면 신청이 접수되지 않습니다.</p>
+        <label class="opt"><input type="checkbox" id="ag" required>네 동의합니다</label>
+      </fieldset>
+      <button class="btn" type="submit">신청하기</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
   </div>
-  <div class="terms">
-    <span><b>정원</b> 한 기수 10명. 차면 다음 기수로 대기 안내드립니다.</span>
-    <span><b>환불</b> 첫 수업 후 맞지 않으면 48시간 안에 말씀 주세요. 이유 묻지 않고 전액 환불합니다.</span>
-  </div>
-</div></section>
-
-<section class="apply" id="apply"><div class="wrap">
-  <h2>무료 상담 신청</h2>
-  <p class="lede">신청서를 확인하고 직접 전화드립니다. 지금 상태를 듣고 단계별 수강이 맞는지, 전체 과정이 맞는지 같이 정합니다.</p>
-  <div class="apply-grid">
-  <form id="f" novalidate>
-    <div class="fld"><label for="nm">성함</label><input type="text" id="nm" name="name" autocomplete="name" required></div>
-    <div class="fld"><label for="ph">연락처</label><input type="tel" id="ph" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></div>
-    <div class="fld full"><span class="lg" id="lg1">관심 있는 수강 형태 (여러 개 선택 가능)</span>
-      <div class="chips" role="group" aria-labelledby="lg1">
-        <label><input type="checkbox" name="type" value="기획 파트">기획</label><label><input type="checkbox" name="type" value="촬영 파트">촬영</label><label><input type="checkbox" name="type" value="편집 파트">편집</label><label><input type="checkbox" name="type" value="색보정 D.I 파트">색보정</label><label><input type="checkbox" name="type" value="올인원 풀코스">전체 과정</label><label><input type="checkbox" name="type" value="미정(상담 추천)">아직 모르겠다</label>
-      </div></div>
-    <div class="fld full"><label for="ex">현재 영상 제작 경험</label>
-      <select id="ex" name="experience" required><option value="">선택해 주세요</option><option value="완전 처음">완전 처음 (카메라도 없다)</option><option value="스마트폰 촬영 경험">스마트폰으로 찍어본 적 있다</option><option value="카메라 독학 중">카메라가 있고 독학 중이다</option><option value="제작 경험 있음">제작 경험이 있고 심화·연계 과정을 배우고 싶다</option></select></div>
-    <div class="fld full"><label for="q">가장 해결하고 싶은 부분</label><textarea id="q" name="question" placeholder="예: 카메라를 바꿨는데 색이 늘 밋밋하게 나와요" required></textarea></div>
-    <div class="fld full"><label class="agree"><input type="checkbox" id="ag" name="agreed"> 개인정보 수집 및 이용에 동의합니다 <small>(성함·연락처, 상담 안내 목적)</small></label></div>
-    <div><button class="btn" type="submit" id="sb">상담 신청하기</button></div>
-    <p class="formnote" id="fmsg" role="status" aria-live="polite"></p>
-  </form>
-  <div id="done" hidden><h3 style="font-size:var(--s2)"><span id="done-name"></span>님, 신청이 접수됐습니다.</h3><p class="lede" style="margin-top:8px">확인 후 직접 전화드리겠습니다.</p></div>
-  <ol class="flow" aria-label="상담 진행 순서">
-    <li><span class="n">1</span>신청서 확인<small>남겨주신 경험과 고민을 먼저 읽습니다</small></li>
-    <li><span class="n">2</span>전화 상담<small>지금 어디서 막히는지 같이 짚습니다</small></li>
-    <li><span class="n">3</span>과정 결정<small>단계별 수강이나 전체 과정 중 맞는 쪽으로</small></li>
-  </ol>
-  </div>
-</div></section>
+</section>
 </main>
-<footer><div class="wrap"><span>FlowMedia · 플로우클래스</span><span>class.flowmedia.co.kr</span></div></footer>
+
+<footer class="end">
+  <div class="wrap">플로우클래스 · FlowMedia 최춘호</div>
+</footer>
 
 <script>
-const ba=document.getElementById('ba'),r=document.getElementById('baRange');
-r.addEventListener('input',()=>ba.style.setProperty('--x',r.value+'%'));
+// 원본·완성 넘겨 보기
+document.querySelectorAll('.wipe').forEach(w=>{
+  const r=w.querySelector('input');
+  r.addEventListener('input',()=>w.style.setProperty('--p',r.value+'%'));
+});
+
+// 신청: 기존 사이트와 같은 Apps Script로 보낸다(응답 시트의 Form_Responses 탭). 키 이름은 기존 그대로, experience는 새 문항에 없어 빈칸.
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbx1NhF70UDnnMR4j5w9loD_LNH8zLkyi-Ci2Q8SC-vspbGpOMp6ZSUPgR7EeoyxGsInRA/exec';
-const f=document.getElementById('f'),msg=document.getElementById('fmsg'),sb=document.getElementById('sb');
-f.addEventListener('submit',async e=>{e.preventDefault();
-  const v=id=>document.getElementById(id).value.trim();const name=v('nm'),phone=v('ph'),types=[...f.querySelectorAll('input[name=type]:checked')].map(x=>x.value),exp=v('ex'),q=v('q');
-  const err=!name?'성함을 입력해주세요.':phone.replace(/[^0-9]/g,'').length<9?'연락처를 정확히 입력해주세요.':!types.length?'관심 있는 수강 형태를 하나 이상 선택해주세요.':!exp?'현재 영상 제작 경험을 선택해주세요.':!q?'해결하고 싶은 부분이나 질문을 입력해주세요.':!document.getElementById('ag').checked?'개인정보 수집 및 이용에 동의해주세요.':'';
-  if(err){msg.textContent=err;return}
-  sb.disabled=true;msg.textContent='보내는 중입니다…';
-  const payload={timestamp:new Date().toLocaleString('ko-KR'),name,phone,courseTypes:types.join(', '),experience:exp,question:q,agreed:'동의'};
-  try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(payload).toString()});
-    f.hidden=true;document.getElementById('done').hidden=false;document.getElementById('done-name').textContent=name;
-  }catch(_){msg.textContent='전송 중 문제가 발생했어요. 잠시 후 다시 시도해주세요.';sb.disabled=false}
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdQSbmdlGS5xObWReUEHJi1Xqplv45WeHdKvBwKZYv6E3ajTQ/';
+// 실제 사이트 주소에서만 보낸다. 미리보기·로컬에서는 접수하지 않는다.
+const LIVE=/(^|\.)flowmedia\.co\.kr$|(^|\.)netlify\.app$/.test(location.hostname);
+const f=document.getElementById('f'), msg=document.getElementById('msg');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  msg.className='msg';
+  const name=f.nm.value.trim(), phone=f.ph.value.trim(), course=f.course.value, q=f.q.value.trim();
+  const fail=t=>{msg.textContent=t;msg.className='msg err'};
+  if(!name){f.nm.focus();return fail('성함을 적어 주세요.')}
+  if(phone.replace(/\D/g,'').length<9){f.ph.focus();return fail('연락받으실 전화번호를 적어 주세요.')}
+  if(!course)return fail('어떤 수강을 생각하시는지 골라 주세요.');
+  if(!f.ag.checked)return fail('개인정보 수집에 동의하셔야 신청이 접수됩니다.');
+  if(!LIVE)return fail('미리보기 화면이라 접수되지 않습니다. (적으신 내용은 어디에도 보내지 않았습니다)');
+  const b=f.querySelector('button');b.disabled=true;b.textContent='보내는 중';
+  const body=new URLSearchParams({timestamp:new Date().toLocaleString('ko-KR'),name,phone,courseTypes:course,experience:'',question:q,agreed:'동의'}).toString();
+  try{
+    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+    f.outerHTML='<div class="done" role="status"><h3>신청이 접수됐습니다</h3><p>신청 순서대로 제가 직접 전화드려 일정과 장소를 안내해 드리겠습니다.</p></div>';
+  }catch(err){
+    b.disabled=false;b.textContent='신청하기';
+    msg.className='msg err';
+    msg.innerHTML='보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 <a href="'+FORM+'viewform">이 신청서</a>로 남겨 주세요.';
+  }
 });
 </script>
-
 </body>
 </html>
